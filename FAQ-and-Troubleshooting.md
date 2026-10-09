@@ -1,0 +1,158 @@
+# FAQ & Troubleshooting
+
+Answers to the questions that come up most often. For the exhaustive reference,
+see the [main README](https://github.com/akbar-npj/msm8916-openwrt/blob/main/README.md).
+
+---
+
+## Getting connected
+
+**Q: I plugged it in — how do I reach it?**
+The device presents a USB Ethernet interface and a USB serial port.
+* Web UI: <http://192.168.8.1>
+* SSH: `ssh root@192.168.8.1` (no password by default — set one!)
+* USB serial console: `screen /dev/ttyACM0 115200`
+
+**Q: There's no internet / no default route.**
+Usually the cellular bearer didn't come up. Check:
+
+```bash
+ubus call network.interface.modem status      # bearer state
+mmcli -L                                       # is ModemManager alive?
+logread | grep -e carrier-autocfg -e himi-ok
+```
+
+If ModemManager isn't on the bus, restart it:
+```bash
+/etc/init.d/modemmanager restart
+```
+The `modem-bearer-watchdog` normally handles this automatically (see
+[Modem Stability](Modem-Stability)).
+
+**Q: I can't reach `192.168.8.1`.**
+Your host may have picked a different USB interface. Check `ip addr` on the host
+for an address like `192.168.8.x`, or use the USB serial console instead.
+
+---
+
+## Wi-Fi
+
+**Q: Can I use it as a Wi-Fi *client* (STA) while also running the AP?**
+**No — this is deliberately blocked.** The WCNSS firmware crashes if asked to run
+a station and an AP at the same time (even on the same channel), which reboots
+the AP and takes the modem down with it. The driver advertises an AP-only
+interface combination so the tools refuse it up front. Use a second radio or a
+wired uplink instead.
+
+**Q: How do I set up WPA3?**
+LuCI → *Network → Wireless → Edit → Wireless Security*, or via UCI. WPA2 clients
+keep working alongside.
+
+**Q: How many SSIDs can I run?**
+Two AP interfaces on the one 2.4 GHz radio (e.g. main + guest).
+
+---
+
+## Bluetooth
+
+**Q: Pairing fails.**
+The controller's Secure Simple Pairing bit may have been cleared. Run:
+```bash
+bt-ssp-guard status
+bt-ssp-guard repair
+```
+
+**Q: `br-connection-profile-unavailable`.**
+That means the **profile** isn't available — not that authentication failed.
+`bluetoothd` runs with `--compat` so the local SDP socket exists (needed by
+`sdptool`/`rfcomm`).
+
+---
+
+## Packages & updates
+
+**Q: `apk update` says `UNTRUSTED signature`.**
+Your device's embedded signing key is stale. The `apk-key-refresh` boot service
+re-fetches the current key from a stable URL; if it hasn't run yet:
+```bash
+/etc/init.d/apk-key-refresh restart
+```
+See the feed setup in [Custom Packages](Custom-Packages).
+
+**Q: I installed a package but it disappears after a sysupgrade.**
+A **config-preserving** sysupgrade keeps the overlay (where packages live). A
+**factory-clean** upgrade (`sysupgrade -n`) wipes it. Install packages you want to
+keep into the overlay, or rebuild the image.
+
+---
+
+## Upgrading & the overlay trap
+
+**Q: I updated a kernel module by hand, but the old one still runs.**
+**Overlay shadowing.** A file you copied into `/overlay/...` keeps *shadowing* the
+newer file from the firmware image, even after a sysupgrade. To refresh a
+shadowed file, **overwrite it from `/rom`** — do **not** `rm` it (removing it
+creates an overlayfs "whiteout" that *hides* the new image file entirely).
+
+```bash
+# find shadowed files
+find /overlay -name '*.ko'
+# refresh one from the read-only image
+cp /rom/lib/modules/$(uname -r)/<path>.ko /lib/modules/$(uname -r)/<path>.ko
+```
+
+**Q: Does a sysupgrade change the modem/Wi-Fi firmware?**
+No. That firmware lives on separate partitions and is untouched. Always hash the
+modem firmware before blaming a change on a "firmware update".
+
+---
+
+## Modem
+
+**Q: The modem stopped attaching but the AP is fine.**
+A "zombie" bearer. Try:
+```bash
+mmcli -L
+/etc/init.d/modemmanager restart
+```
+If it persists, a reboot clears the deeper variant.
+
+**Q: I saw `Channel already open` or `at least a QMI port is required` in the log.**
+Both are **benign transients** during modem re-open — not errors to act on.
+
+**Q: Do I need to reboot after swapping the SIM?**
+No. SIM hot-swap is handled live. The old "reboot on carrier change" behaviour has
+been removed.
+
+---
+
+## Flashing & recovery
+
+**Q: Can I flash boot/rootfs partitions by hand?**
+**No** — not on a device that still has stock Android. You'll destroy the
+partition table and your IMEI/calibration. Use the two-in-one flash script. See
+[Flashing Your Device](Flashing-Your-Device).
+
+**Q: The device won't boot.**
+Re-enter EDL (short the test points if needed) and re-run the flash script in
+**update** mode. `reboot-edl` / `reboot-bootloader` work from a running system.
+
+**Q: What do the LEDs mean?**
+
+| LED | Meaning |
+| :--- | :--- |
+| 🟢 Green (`green:wlan`) | Wi-Fi AP state / wireless activity |
+| 🔵 Blue (`blue:wan`) | 4G registration, data bearer, internet activity |
+| 🔴 Red (`red:power`) | Modem/subsystem health |
+
+*(UZ801 swaps WLAN/WAN.)*
+
+---
+
+## Still stuck?
+
+* Check the logs: `logread` (and `logread -f` to follow).
+* The [main README](https://github.com/akbar-npj/msm8916-openwrt/blob/main/README.md)
+  documents every feature and command.
+* The deep-dive research lives under
+  [`Docs/`](https://github.com/akbar-npj/msm8916-openwrt/tree/main/Docs).
