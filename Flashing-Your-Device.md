@@ -1,9 +1,9 @@
 # Flashing Your Device
 
 This page is a gentle, step-by-step guide to putting this firmware onto your
-device. If you want the exhaustive reference, see the
-[main README](https://github.com/akbar-npj/msm8916-openwrt/blob/main/README.md)
-and the [FLASHING_AND_RELEASE_GUIDE](https://github.com/akbar-npj/msm8916-openwrt/blob/main/FLASHING_AND_RELEASE_GUIDE.md).
+device. If you want the exhaustive technical reference, see the
+[Build & Flashing Reference](Build-and-Flashing-Reference)
+and the [main README](https://github.com/akbar-npj/msm8916-openwrt/blob/main/README.md).
 
 > ⚠️ **Read this first.** Flashing replaces the device's software. Do it wrong and
 > you can wipe your device's unique calibration data (IMEI, Wi-Fi MAC, radio

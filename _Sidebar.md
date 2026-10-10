@@ -2,6 +2,7 @@
 
 - [Home](Home)
 - [Flashing Your Device](Flashing-Your-Device)
+- [Build & Flashing Reference](Build-and-Flashing-Reference)
 - [The Patches, Explained](The-Patches-Explained)
 - [Custom Packages](Custom-Packages)
 - [Modem Stability](Modem-Stability)

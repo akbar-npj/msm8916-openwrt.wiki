@@ -92,6 +92,7 @@ The full, detailed reference (every feature, every command) lives in the
 | Page | What's in it |
 | :--- | :--- |
 | **[Flashing Your Device](Flashing-Your-Device)** | How to safely flash, migrate and recover |
+| **[Build & Flashing Reference](Build-and-Flashing-Reference)** | The full technical guide: build, flash, release |
 | **[The Patches, Explained](The-Patches-Explained)** | All 43 kernel patches, in plain English |
 | **[Custom Packages](Custom-Packages)** | The 18 bundled tools and how to use them |
 | **[Modem Stability](Modem-Stability)** | The baseband's ~15-minute problem and its fix |
