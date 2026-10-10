@@ -65,8 +65,10 @@ a **Linux 6.12** kernel, a web admin panel (**LuCI**), 4G data, Wi-Fi (including
 | **`mf800b`** | Generic MF800B 4G MiFi | MSM8916 | 512 MB | 4 GB eMMC |
 
 These are all the same chip family, so the firmware is nearly identical across
-them — only the board wiring (LEDs, pins) differs. A few **HMU05-only** extras
-(thermal cooling maps, the modem power-rail hold) are enabled just for that board.
+them — only the board wiring (LEDs, pins) differs. A few board-specific extras
+are enabled just where they apply: the Wi-Fi/PMIC **thermal cooling maps** are
+HMU05-only, and the modem **A2 power-rail hold** is enabled on the three
+HiMI-baseband boards (HMU05, UZ801, UF02).
 
 ---
 

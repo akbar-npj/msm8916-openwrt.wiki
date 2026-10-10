@@ -37,6 +37,7 @@ pins do what. These patches add/repair them.
 | **824** | Adds the RPM "master stats" node, which exposes the modem's power-collapse counters (used for debugging). |
 | **834** | Adds CPU↔memory bandwidth scaling, so the chip can vote for DDR bus speed per CPU operating point. |
 | **849** | Marks the HMU05 board as wanting the modem's **A2 power rail held on** (see Group B, patch 848). |
+| **851** | Extends the **A2 power rail hold** to the UF02 and UZ801 boards (same HiMI baseband line). |
 
 ---
 
