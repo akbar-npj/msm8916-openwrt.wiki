@@ -30,13 +30,13 @@ pins do what. These patches add/repair them.
 | **802** | Gives the "reserved memory" region a name, so other parts of the system can point at it. |
 | **803** | Fixes the UZ801 dongle's LEDs (its Wi-Fi/WAN lights are wired the opposite way round). |
 | **804** | Adds the **UF02** board definition. |
-| **805** | Adds the **HMU05** board definition. |
+| **805** | Adds the **HMUF02-V5** (formerly HMU05) board definition. |
 | **806** | Adds the **UFI001B** board definition. |
 | **807** | Adds the **MF800B** board definition. |
 | **818** | Widens the PM8916 **L13** regulator's voltage range (3.05–3.30 V) — the rail that feeds Wi-Fi/Bluetooth. |
 | **824** | Adds the RPM "master stats" node, which exposes the modem's power-collapse counters (used for debugging). |
 | **834** | Adds CPU↔memory bandwidth scaling, so the chip can vote for DDR bus speed per CPU operating point. |
-| **849** | Marks the HMU05 board as wanting the modem's **A2 power rail held on** (see Group B, patch 848). |
+| **849** | Marks the HMUF02-V5 board as wanting the modem's **A2 power rail held on** (see Group B, patch 848). |
 | **851** | Extends the **A2 power rail hold** to the UF02 and UZ801 boards (same HiMI baseband line). |
 
 ---
@@ -61,7 +61,7 @@ and most of the "modem stability" work lives here.
 | **828** | Acknowledges a "stale deassert" edge — without this, the A2 handshake storms and times out. |
 | **831** | Delays releasing the DMA channels until the modem is powered again (releasing them while it's off writes to dead hardware). |
 | **832** | Fixes a use-after-free bug when reading transmit statistics. |
-| **833** | Serialises the "down-acknowledge" step (HMU05-only, gated by the board name). |
+| **833** | Serialises the "down-acknowledge" step (HMUF02-V5-only, gated by the board name). |
 | **848** | Adds the driver option to **hold the A2 power rail on** (stops the modem being power-collapsed mid-handshake). |
 | **850** | Re-attaches the network interface if the driver is told to open a channel that's already open. |
 
@@ -104,7 +104,7 @@ modem is sensitive to the power rails.
 | **844** | Documents the CPR device-tree binding. |
 | **845** | Teaches `cpufreq-nvmem` about MSM8916's fused speed bins. |
 | **846** | Attaches the CPUs to the CPR power domain so the rail is actually managed. |
-| **847** | Adds **Wi-Fi + PMIC thermal throttling** for the HMU05 (mirrors Android's `thermal-engine` "wlan" action). |
+| **847** | Adds **Wi-Fi + PMIC thermal throttling** for the HMUF02-V5 (mirrors Android's `thermal-engine` "wlan" action). |
 | **999** | Makes the temperature-sensor driver retry cleanly when it's probed too early. |
 
 > **What is CPR?** *Core Power Reduction* — a block that lets the chip run at a

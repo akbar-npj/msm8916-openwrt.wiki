@@ -77,11 +77,14 @@ power-collapsed in the middle of that handshake, it can assert and crash
 Android avoids this by **keeping the A2 line held on** (so the modem isn't
 collapsed at the wrong moment). This project does the same thing, in the
 `qcom_bam_dmux` driver, via a device-tree flag called **`a2_pin`** — enabled on
-the three boards that carry the same HiMI baseband line (HMU05, UZ801 and UF02).
+the three boards that carry the same HiMI baseband line (HMUF02-V5, UZ801 and UF02).
 
-> **Which boards?** The `a2_pin` hold applies to the HMU05, UZ801 and UF02
-> boards (the HiMI-baseband line). The Wi-Fi/PMIC thermal maps are HMU05-only.
+> **Which boards?** The `a2_pin` hold applies to the HMUF02-V5, UZ801 and UF02
+> boards (the HiMI-baseband line). The Wi-Fi/PMIC thermal maps are HMUF02-V5-only.
 > The `himi-ok-guard` applies to the same affected "HiMI" boards.
+>
+> The HMU05 target was renamed **HMUF02-V5**; older images and documents still
+> use the old name.
 
 ### The watchdog: `modem-bearer-watchdog`
 

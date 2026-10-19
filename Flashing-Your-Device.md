@@ -60,7 +60,7 @@ lsusb | grep 05c6:9008
 The build produces a **two-in-one flash script** next to the firmware image:
 
 ```
-openwrt/bin/targets/msm89xx/msm8916/openwrt-msm89xx-msm8916-<board>-flash.sh
+openwrt/bin/targets/msm89xx/msm8916/msm8916-openwrt-msm89xx-msm8916-<board>-flash.sh
 ```
 
 You also need the Qualcomm **EDL tool** (`edl` or `qdl`) on your host, and
@@ -129,7 +129,7 @@ Once you're on OpenWrt, normal upgrades use **sysupgrade**:
 * **From the shell:**
 
   ```bash
-  sysupgrade /tmp/openwrt-msm89xx-msm8916-<board>-squashfs-sysupgrade.bin
+  sysupgrade /tmp/msm8916-openwrt-msm89xx-msm8916-<board>-squashfs-sysupgrade.bin
   ```
 
 Your settings (in the persistent overlay) are kept. Add `-n` to *not* keep them

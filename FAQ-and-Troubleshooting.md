@@ -121,8 +121,21 @@ If it persists, a reboot clears the deeper variant.
 Both are **benign transients** during modem re-open — not errors to act on.
 
 **Q: Do I need to reboot after swapping the SIM?**
-No. SIM hot-swap is handled live. The old "reboot on carrier change" behaviour has
-been removed.
+No. The `sim-hotplug` service detects the physical swap, re-announces the card to
+the baseband, forces ModemManager to re-read it and brings the bearer back up —
+about 15 s end to end, even for a different carrier. The old "reboot on carrier
+change" behaviour has been removed.
+
+**Q: I swapped the SIM but nothing happened.**
+If the card was out for less than the modem's own removal debounce, the modem
+still has the old card cached and UIM keeps answering "present", so there is
+nothing for the AP to detect. Run:
+```bash
+/etc/init.d/sim-hotplug rescan
+```
+Check the service with `/etc/init.d/sim-hotplug status` and `logread -e sim-hotplug`.
+If the card is in and the modem is registered but data is still down, the bearer
+watchdog will eventually SSR and re-initialise UIM.
 
 ---
 

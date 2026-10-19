@@ -125,7 +125,7 @@ TARGET_DEVICES += generic-<board>
   future `sysupgrade`s will refuse to apply.
 * `GPT_TOT_SECTORS` only needs changing for a different-size eMMC.
 * `DEVICE_PACKAGES` starts from the common set; add board-only packages only if
-  your board truly needs them (example: `qcom-time-daemon` is HMU05-only).
+  your board truly needs them (example: `qcom-time-daemon` is HMUF02-V5-only).
 
 ### 4. The board configuration — `diffconfigs/<board>`
 

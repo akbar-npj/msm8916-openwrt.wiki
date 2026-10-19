@@ -7,6 +7,10 @@ They're the glue that makes a generic OpenWrt build into a working 4G modem.
 **Legend:** 📦 = included in the firmware image by default ·
 ⬇️ = optional, install from the feed with `apk add <name>`.
 
+> **Every tool on this page answers `--help`** with its options, the `uci` keys
+> it reads and the `logread` tag to watch — e.g. `sim-hotplug --help`,
+> `diag-bind --help`, `modem-bearer-watchdog --help`.
+
 ---
 
 ## Core system services
@@ -37,11 +41,26 @@ Add unknown carriers in `/etc/qcom-carrier-autocfg/custom-apns.tsv`
 (tab-separated; survives upgrades). See the
 [README carrier section](https://github.com/akbar-npj/msm8916-openwrt/blob/main/README.md#-sim-detection-carrier-auto-provisioning--reboot-behavior).
 
-### 📦 `qcom-time-daemon` — QMI time sync (HMU05 only)
+### 📦 `sim-hotplug` — physical SIM swap detection
+**What:** notices that the SIM card was physically replaced, re-announces it to
+the baseband, forces ModemManager to re-read it, and brings the bearer back up.
+**Why:** these sticks have no card-detect line and the modem firmware is built
+with hot-swap disabled — it notices a **removal** but never an **insertion**, so
+the AP must pulse the `sim_hotplug` line before the modem will look at the slot.
+**Usage:** automatic (~15 s end to end). Manual control:
+```bash
+/etc/init.d/sim-hotplug status
+/etc/init.d/sim-hotplug rescan      # force a re-read now
+logread -e sim-hotplug
+```
+Tuning in `/etc/config/sim-hotplug` (`idle_interval`, `active_interval`,
+`absent_interval`, `pulse_ms`).
+
+### 📦 `qcom-time-daemon` — QMI time sync (HMUF02-V5 only)
 **What:** anchors the modem's clock before LTE attaches.
 **Why:** the modem's time base (ATS) must be valid or some network operations
-misbehave; this is HMU05-specific.
-**Usage:** automatic on HMU05. Inspect state at `/etc/qcom-time/ats`.
+misbehave; this is HMUF02-V5-specific.
+**Usage:** automatic on HMUF02-V5. Inspect state at `/etc/qcom-time/ats`.
 
 ### 📦 `msm-firmware-dumper` — firmware partition dump utility
 **What:** copies the modem/Wi-Fi firmware out of their stock partitions into a

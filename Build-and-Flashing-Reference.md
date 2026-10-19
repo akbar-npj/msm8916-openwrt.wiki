@@ -29,18 +29,18 @@ git status
 You can build firmware for individual boards or build all supported boards concurrently:
 
 ```bash
-# Build all boards in diffconfigs/ (hmu05, ufi001b, uz801, uf02, mf800b)
+# Build all boards in diffconfigs/ (hmuf02v5, ufi001b, ufi003, uz801, uf02, mf800b)
 ./build.sh build all
 
 # Or build specific boards individually:
-./build.sh build hmu05
+./build.sh build hmuf02v5
 ./build.sh build ufi001b
 ./build.sh build uz801
 ./build.sh build uf02
 ./build.sh build mf800b
 
 # Clean and rebuild (runs `make clean` before compiling):
-./build.sh rebuild hmu05
+./build.sh rebuild hmuf02v5
 ./build.sh rebuild all
 ```
 
@@ -126,34 +126,34 @@ cd openwrt/bin/targets/msm89xx/msm8916
 tar -czvf kmods-msm8916-25.12.5.tar.gz packages/
 
 # Calculate SHA256 checksums
-sha256sum openwrt-msm89xx-msm8916-generic-hmu05-* \
-          openwrt-msm89xx-msm8916-generic-ufi001b-* \
-          openwrt-msm89xx-msm8916-yiming-uz801v3-* \
-          openwrt-msm89xx-msm8916-generic-uf02-* \
+sha256sum msm8916-openwrt-msm89xx-msm8916-generic-hmuf02v5-* \
+          msm8916-openwrt-msm89xx-msm8916-generic-ufi001b-* \
+          msm8916-openwrt-msm89xx-msm8916-yiming-uz801v3-* \
+          msm8916-openwrt-msm89xx-msm8916-generic-uf02-* \
           kmods-msm8916-25.12.5.tar.gz > sha256sums
 ```
 
 ### Upload All Assets to GitHub Release using `gh` CLI
 ```bash
 gh release upload -R akbar-npj/msm8916-openwrt v25.12.5-r1 \
-  openwrt-msm89xx-msm8916-generic-hmu05-squashfs-boot.img \
-  openwrt-msm89xx-msm8916-generic-hmu05-squashfs-system.img \
-  openwrt-msm89xx-msm8916-generic-hmu05-squashfs-sysupgrade.bin \
-  openwrt-msm89xx-msm8916-generic-hmu05-firmware.zip \
-  openwrt-msm89xx-msm8916-generic-ufi001b-squashfs-boot.img \
-  openwrt-msm89xx-msm8916-generic-ufi001b-squashfs-system.img \
-  openwrt-msm89xx-msm8916-generic-ufi001b-squashfs-sysupgrade.bin \
-  openwrt-msm89xx-msm8916-generic-ufi001b-firmware.zip \
-  openwrt-msm89xx-msm8916-yiming-uz801v3-squashfs-boot.img \
-  openwrt-msm89xx-msm8916-yiming-uz801v3-squashfs-system.img \
-  openwrt-msm89xx-msm8916-yiming-uz801v3-squashfs-sysupgrade.bin \
-  openwrt-msm89xx-msm8916-yiming-uz801v3-firmware.zip \
-  openwrt-msm89xx-msm8916-generic-uf02-squashfs-boot.img \
-  openwrt-msm89xx-msm8916-generic-uf02-squashfs-system.img \
-  openwrt-msm89xx-msm8916-generic-uf02-squashfs-sysupgrade.bin \
-  openwrt-msm89xx-msm8916-generic-uf02-firmware.zip \
-  openwrt-msm89xx-msm8916-*-squashfs-gpt_both0.bin \
-  openwrt-msm89xx-msm8916-*-flash.sh \
+  msm8916-openwrt-msm89xx-msm8916-generic-hmuf02v5-squashfs-boot.img \
+  msm8916-openwrt-msm89xx-msm8916-generic-hmuf02v5-squashfs-system.img \
+  msm8916-openwrt-msm89xx-msm8916-generic-hmuf02v5-squashfs-sysupgrade.bin \
+  msm8916-openwrt-msm89xx-msm8916-generic-hmuf02v5-firmware.zip \
+  msm8916-openwrt-msm89xx-msm8916-generic-ufi001b-squashfs-boot.img \
+  msm8916-openwrt-msm89xx-msm8916-generic-ufi001b-squashfs-system.img \
+  msm8916-openwrt-msm89xx-msm8916-generic-ufi001b-squashfs-sysupgrade.bin \
+  msm8916-openwrt-msm89xx-msm8916-generic-ufi001b-firmware.zip \
+  msm8916-openwrt-msm89xx-msm8916-yiming-uz801v3-squashfs-boot.img \
+  msm8916-openwrt-msm89xx-msm8916-yiming-uz801v3-squashfs-system.img \
+  msm8916-openwrt-msm89xx-msm8916-yiming-uz801v3-squashfs-sysupgrade.bin \
+  msm8916-openwrt-msm89xx-msm8916-yiming-uz801v3-firmware.zip \
+  msm8916-openwrt-msm89xx-msm8916-generic-uf02-squashfs-boot.img \
+  msm8916-openwrt-msm89xx-msm8916-generic-uf02-squashfs-system.img \
+  msm8916-openwrt-msm89xx-msm8916-generic-uf02-squashfs-sysupgrade.bin \
+  msm8916-openwrt-msm89xx-msm8916-generic-uf02-firmware.zip \
+  msm8916-openwrt-msm89xx-msm8916-*-squashfs-gpt_both0.bin \
+  msm8916-openwrt-msm89xx-msm8916-*-flash.sh \
   kmods-msm8916-25.12.5.tar.gz \
   sha256sums \
   --clobber
@@ -167,7 +167,7 @@ gh release upload -R akbar-npj/msm8916-openwrt v25.12.5-r1 \
 
 ## 6. Flashing Firmware to Device
 
-The generated `openwrt-msm89xx-msm8916-<board>-flash.sh` is **two-in-one**: it offers an interactive menu with **Migrate** (stock Android → OpenWrt, Scenario A) and **Update** (existing OpenWrt → OpenWrt, Scenario B, Option 1). Run `./openwrt-msm89xx-msm8916-<board>-flash.sh --help` for the non-interactive flags.
+The generated `msm8916-openwrt-msm89xx-msm8916-<board>-flash.sh` is **two-in-one**: it offers an interactive menu with **Migrate** (stock Android → OpenWrt, Scenario A) and **Update** (existing OpenWrt → OpenWrt, Scenario B, Option 1). Run `./msm8916-openwrt-msm89xx-msm8916-<board>-flash.sh --help` for the non-interactive flags.
 
 ### Scenario A: Migrating from Stock Android to OpenWrt (Mandatory First-Time Flash Script)
 
@@ -177,11 +177,11 @@ The generated `openwrt-msm89xx-msm8916-<board>-flash.sh` is **two-in-one**: it o
 
 To migrate from stock Android to OpenWrt safely, **you MUST use the automated flash script** generated during compilation in `openwrt/bin/targets/msm89xx/msm8916/`:
 
-- `openwrt-msm89xx-msm8916-<board>-flash.sh` — the flasher (mandatory)
-- `openwrt-msm89xx-msm8916-<board>-squashfs-gpt_both0.bin` — the OpenWrt GPT partition table
-- `openwrt-msm89xx-msm8916-<board>-squashfs-boot.img` — the kernel/boot image
-- `openwrt-msm89xx-msm8916-<board>-squashfs-system.img` — the rootfs image
-- `openwrt-msm89xx-msm8916-<board>-firmware.zip` — `aboot/hyp/rpm/sbl1/tz` blobs flashed by the script
+- `msm8916-openwrt-msm89xx-msm8916-<board>-flash.sh` — the flasher (mandatory)
+- `msm8916-openwrt-msm89xx-msm8916-<board>-squashfs-gpt_both0.bin` — the OpenWrt GPT partition table
+- `msm8916-openwrt-msm89xx-msm8916-<board>-squashfs-boot.img` — the kernel/boot image
+- `msm8916-openwrt-msm89xx-msm8916-<board>-squashfs-system.img` — the rootfs image
+- `msm8916-openwrt-msm89xx-msm8916-<board>-firmware.zip` — `aboot/hyp/rpm/sbl1/tz` blobs flashed by the script
 
 All five are published as GitHub Release assets for every board (see §5). Put them in the
 same directory and run the script from there.
@@ -215,12 +215,12 @@ same directory and run the script from there.
    cd openwrt/bin/targets/msm89xx/msm8916
 
    # Make script executable
-   chmod +x openwrt-msm89xx-msm8916-<board>-flash.sh
+   chmod +x msm8916-openwrt-msm89xx-msm8916-<board>-flash.sh
 
    # Run the flasher (two-in-one: migrate or update)
-   ./openwrt-msm89xx-msm8916-<board>-flash.sh
+   ./msm8916-openwrt-msm89xx-msm8916-<board>-flash.sh
    ```
-   *(Replace `<board>` with your target device board name: `generic-hmu05`, `generic-ufi001b`, `yiming-uz801v3`, or `generic-uf02`)*
+   *(Replace `<board>` with your target device board name: `generic-hmuf02v5`, `generic-ufi001b`, `generic-ufi003-mb-v02`, `yiming-uz801v3`, `generic-uf02`, or `generic-mf800b`)*
 
    The script shows an interactive menu. For a first-time migration choose **`1` (Migrate from stock Android to OpenWrt)**:
    ```
@@ -258,8 +258,8 @@ When the device is already partitioned for OpenWrt, the **same two-in-one `*-fla
 3. Run the flasher and choose **`2` (Update an existing OpenWrt install)**:
    ```bash
    cd openwrt/bin/targets/msm89xx/msm8916
-   chmod +x openwrt-msm89xx-msm8916-<board>-flash.sh
-   ./openwrt-msm89xx-msm8916-<board>-flash.sh
+   chmod +x msm8916-openwrt-msm89xx-msm8916-<board>-flash.sh
+   ./msm8916-openwrt-msm89xx-msm8916-<board>-flash.sh
    ```
    It first confirms the device already has an OpenWrt GPT (`edl printgpt` must list `boot` + `rootfs`); if not, it refuses and points you at Migrate — update mode never writes a partition table.
 
@@ -283,8 +283,8 @@ When the device is already partitioned for OpenWrt, the **same two-in-one `*-fla
 
 **Manual alternative** (equivalent to update mode with KEEP):
 ```bash
-edl w boot  openwrt/bin/targets/msm89xx/msm8916/openwrt-msm89xx-msm8916-<board>-squashfs-boot.img
-edl w rootfs openwrt/bin/targets/msm89xx/msm8916/openwrt-msm89xx-msm8916-<board>-squashfs-system.img
+edl w boot  openwrt/bin/targets/msm89xx/msm8916/msm8916-openwrt-msm89xx-msm8916-<board>-squashfs-boot.img
+edl w rootfs openwrt/bin/targets/msm89xx/msm8916/msm8916-openwrt-msm89xx-msm8916-<board>-squashfs-system.img
 # optional: force a factory-clean overlay on next boot.
 # NOTE: `edl e`/`edl ep` do NOT work with this device's firehose loader
 # (target replies "No storage drive number", nothing is written, yet edl
@@ -300,7 +300,7 @@ Upgrade live over Wi-Fi or USB ethernet while preserving configurations and netw
 
 ```bash
 # Transfer sysupgrade image to device
-scp openwrt/bin/targets/msm89xx/msm8916/openwrt-msm89xx-msm8916-<board>-squashfs-sysupgrade.bin root@192.168.8.1:/tmp/sysupgrade.bin
+scp openwrt/bin/targets/msm89xx/msm8916/msm8916-openwrt-msm89xx-msm8916-<board>-squashfs-sysupgrade.bin root@192.168.8.1:/tmp/sysupgrade.bin
 
 # Perform sysupgrade
 ssh root@192.168.8.1 "sysupgrade -v /tmp/sysupgrade.bin"
@@ -309,7 +309,7 @@ ssh root@192.168.8.1 "sysupgrade -v /tmp/sysupgrade.bin"
 #### Option 3: Non-Destructive Sysupgrade (LuCI Web GUI)
 1. Open [http://192.168.8.1](http://192.168.8.1) in your browser.
 2. Navigate to **System -> Backup / Flash Firmware -> Flash image...**.
-3. Upload `openwrt-msm89xx-msm8916-<board>-squashfs-sysupgrade.bin` and click **Continue**.
+3. Upload `msm8916-openwrt-msm89xx-msm8916-<board>-squashfs-sysupgrade.bin` and click **Continue**.
 4. Review the verification screen and click **Flash**. The device will write the new firmware and reboot cleanly.
 
 ---
