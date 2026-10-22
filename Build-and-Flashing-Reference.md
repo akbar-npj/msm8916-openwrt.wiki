@@ -295,6 +295,60 @@ edl ws "$START" /tmp/zeros.bin
 edl reset
 ```
 
+#### Option 1b: Adding the Recovery Partition to an Existing Install
+
+Boards built with `GPT_RECOVERY=1` (`mf800b`, `mifib-v12`, and `hmuf02v5`
+while testing) carry two extra partitions: `misc` (1 MiB) and `recovery`
+(16 MiB), carved out of the tail of `rootfs_data`. A board flashed with the
+older 15-partition layout can be converted **in place** — the bootloader, the
+radio/calibration partitions, `boot` and `rootfs` are left alone:
+
+```bash
+cd openwrt/bin/targets/msm89xx/msm8916
+./msm8916-openwrt-msm89xx-msm8916-<board>-flash.sh --mode repartition --board <board>
+```
+
+It rewrites the GPT (primary **and** backup), zeroes `misc`, writes
+`recovery-<board>.img` into the new partition, wipes the `rootfs_data`
+superblock and reboots. **The overlay is wiped**, so the device comes up with
+factory-default settings.
+
+Nothing the boot path uses moves: `boot` (p13), `rootfs` (p14) and the *start*
+of `rootfs_data` keep their exact offsets — only the last ~17 MB of
+`rootfs_data` becomes `misc` + `recovery`. The wipe is not optional: the new
+`rootfs_data` is ~17 MB smaller than the filesystem that was on it, so ext4
+would refuse to mount.
+
+Afterwards, `reboot-recovery` from OpenWrt boots the rescue system: USB
+network at `192.168.10.1` (`ssh root@192.168.10.1`, no password), a root shell
+on the ACM console, and `/sbin/reboot-edl` as the way back to EDL.
+
+> **Caveat — the automatic 3-strike failover needs two things from the
+> installed system, and `--mode repartition` does not install either.**
+>
+> 1. **`aboot.mbn` built with the failover code.** A bootloader flashed before
+>    that patch never touches the counter, so the failover silently does
+>    nothing. Symptom: the last 512-byte block of `misc` stays all-zero across
+>    reboots.
+> 2. **`S99recovery-bootcount` from `reboot-edl` r4 in the *running* rootfs.**
+>    aboot increments the counter on every boot and only userspace clears it.
+>    Without the hook the counter never resets, and a perfectly healthy board
+>    drops into recovery every 3rd boot.
+>
+> So after converting an older install, run **`--mode update`** once to install
+> the matching `boot` + `rootfs` (and flash `aboot.mbn` if the board predates
+> the failover patch). Verify from the running system:
+>
+> ```sh
+> ls -l /etc/rc.d/S99recovery-bootcount           # must exist
+> dd if=/dev/mmcblk0p16 bs=512 skip=2047 count=1 2>/dev/null | od -An -tx1 | head -1
+> #  43 46 4b 4c NN  -> counter NN, cleared to 00 by the hook after a healthy boot
+> ```
+>
+> `reboot recovery` works as soon as the partition exists (aboot's stock
+> boot-command handling) — only the *automatic* failover needs the two items
+> above.
+
 #### Option 2: Non-Destructive Sysupgrade (SSH Command Line)
 Upgrade live over Wi-Fi or USB ethernet while preserving configurations and network settings:
 
