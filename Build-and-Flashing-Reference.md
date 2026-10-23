@@ -202,6 +202,7 @@ same directory and run the script from there.
      ```bash
      adb reboot edl
      ```
+   - **Method 3 (from LuCI)**: open **System → Reboot to EDL** (installed by the `reboot-edl` package). On boards with a recovery partition (`hmuf02v5` / `mf800b` / `mifib-v12`) the same menu also offers **System → Reboot to Recovery**.
 2. **Verify EDL Connection**:
    Ensure the host recognizes the Qualcomm 9008 USB device:
    ```bash
@@ -253,7 +254,8 @@ When the device is already partitioned for OpenWrt, the **same two-in-one `*-fla
 
 1. Put the device into EDL mode:
    - Run `reboot-edl` from SSH terminal on the device, **OR**
-   - Short the board's EDL test pad while plugging into USB.
+   - Short the board's EDL test pad while plugging into USB, **OR**
+   - Open **System → Reboot to EDL** in LuCI (installed by the `reboot-edl` package).
 2. Verify EDL mode:
    ```bash
    lsusb | grep 05c6:9008

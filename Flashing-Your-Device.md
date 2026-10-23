@@ -39,12 +39,13 @@ device waits for a host computer to send it firmware. When the device is in EDL,
 your PC sees a USB device with the ID **`05c6:9008`** ("Qualcomm HS-USB QDLoader
 9008").
 
-You get into EDL one of three ways:
+You get into EDL one of four ways:
 
 * **Short the EDL test points** on the board while plugging it into USB
   (hardware method — always works).
 * From **stock Android**: `adb reboot edl`.
 * From a **running OpenWrt**: `reboot-edl`.
+* From **LuCI**: **System → Reboot to EDL** (installed by the `reboot-edl` package; on boards with a recovery partition you also get **System → Reboot to Recovery**).
 
 Check it worked on the host:
 
