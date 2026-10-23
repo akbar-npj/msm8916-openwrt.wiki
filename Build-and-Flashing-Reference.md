@@ -167,7 +167,7 @@ gh release upload -R akbar-npj/msm8916-openwrt v25.12.5-r1 \
 
 ## 6. Flashing Firmware to Device
 
-The generated `msm8916-openwrt-msm89xx-msm8916-<board>-flash.sh` is **two-in-one**: it offers an interactive menu with **Migrate** (stock Android → OpenWrt, Scenario A) and **Update** (existing OpenWrt → OpenWrt, Scenario B, Option 1). Run `./msm8916-openwrt-msm89xx-msm8916-<board>-flash.sh --help` for the non-interactive flags.
+The generated `msm8916-openwrt-msm89xx-msm8916-<board>-flash.sh` offers an interactive menu with three choices — **Migrate** (stock Android → OpenWrt, Scenario A), **Update** (existing OpenWrt → OpenWrt, Scenario B) and **Repartition** (add the recovery partition to an existing install, Scenario C). Run `./msm8916-openwrt-msm89xx-msm8916-<board>-flash.sh --help` for the non-interactive flags (`--mode migrate|update|repartition`).
 
 ### Scenario A: Migrating from Stock Android to OpenWrt (Mandatory First-Time Flash Script)
 
@@ -231,8 +231,11 @@ same directory and run the script from there.
          wipes Android)
      2) Update an existing OpenWrt install
         (flashes boot + rootfs only; partition table left untouched)
+     3) Repartition an existing OpenWrt install
+        (rewrites the GPT, adds misc + recovery, wipes the overlay;
+         boot + rootfs are kept)
 
-   Choice [1/2]:
+   Choice [1/2/3]:
    ```
    *(For unattended use, `--mode migrate --yes` selects the same path.)*
 
@@ -311,6 +314,42 @@ ssh root@192.168.8.1 "sysupgrade -v /tmp/sysupgrade.bin"
 2. Navigate to **System -> Backup / Flash Firmware -> Flash image...**.
 3. Upload `msm8916-openwrt-msm89xx-msm8916-<board>-squashfs-sysupgrade.bin` and click **Continue**.
 4. Review the verification screen and click **Flash**. The device will write the new firmware and reboot cleanly.
+
+---
+
+### Scenario C: Repartition an Existing OpenWrt Install (add the recovery partition)
+
+If a device is already running OpenWrt but its image was built **without** the
+recovery partition (the 15-partition layout) and you want the rescue partition
+described in [Recovery](Recovery), this mode rewrites the GPT to add `misc` +
+`recovery` and flashes the rescue image — **without touching `boot`/`rootfs`**.
+
+> **Only applies to boards whose image ships a `recovery` partition.**
+> `hmuf02v5`, `mf800b` and `mifib-v12` are built with `GPT_RECOVERY=1`.
+> On a board whose image has no `misc` + `recovery` the script aborts *before
+> writing anything*, so this mode is a no-op there.
+
+**What it does** (`--mode repartition`, menu `3`):
+
+1. Safety-checks that the GPT really carries `misc` + `recovery` (fails otherwise).
+2. Rewrites the GPT and wipes the `rootfs_data` overlay (factory-clean; the same fast 2 MiB superblock wipe as Scenario B `ERASE`).
+3. Flashes `recovery-<board>.img` into the new `recovery` partition.
+4. Leaves `boot` and `rootfs` untouched.
+
+Because `boot`/`rootfs` are kept, follow a repartition with a normal
+**update** (Scenario B, Option 1) if you also want to change the running
+firmware:
+
+```bash
+./msm8916-openwrt-msm89xx-msm8916-<board>-flash.sh --mode repartition --yes
+./msm8916-openwrt-msm89xx-msm8916-<board>-flash.sh --mode update --keep-config --yes
+```
+
+The boot-count failover hook (`S99recovery-bootcount`, from `reboot-edl`)
+lives in userspace and clears the counter once the system is up; after that the
+reset button or `reboot recovery` reaches the rescue image. See
+[Recovery](Recovery) for the full layout, the per-board key, and the 3-strike
+failover.
 
 ---
 
