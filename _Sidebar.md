@@ -5,7 +5,7 @@
 - [Build & Flashing Reference](Build-and-Flashing-Reference)
 - [The Patches, Explained](The-Patches-Explained)
 - [Custom Packages](Custom-Packages)
-- [Adding a Board](Adding-a-Board)
+- [Adding a Device Board](Adding-a-Device-Board)
 - [Modem Stability](Modem-Stability)
 - [FAQ & Troubleshooting](FAQ-and-Troubleshooting)
 
