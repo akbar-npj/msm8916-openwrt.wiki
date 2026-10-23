@@ -50,7 +50,8 @@ a **Linux 6.12** kernel, a web admin panel (**LuCI**), 4G data, Wi-Fi (including
 * **🛡️ Modem stability guards** — the baseband has known quirks; this firmware
   ships automatic AP-side fixes (see [Modem Stability](Modem-Stability)).
 * **💾 Persistent storage** — a proper writable filesystem survives upgrades.
-* **🚑 Recovery** — reboot straight into **EDL** or **Fastboot** from software.
+* **🚑 Recovery** — reboot straight into **EDL** or **Fastboot** from software, or (on `hmuf02v5` / `mf800b` / `mifib-v12`) into a dedicated **recovery partition** via the reset button, `reboot recovery`, or after three failed boots.
+* **🔋 Battery & charge limit** — the MF800B and HM-MIFIB-V12 carry a Li-ion cell; charging is capped at **85 %** (resume 80 %) to spare it, with a LuCI battery page.
 * **📦 Signed package feed** — install extra drivers/apps with `apk`.
 
 ---
@@ -89,12 +90,13 @@ Behavior](https://github.com/akbar-npj/msm8916-openwrt/blob/main/README.md#sim-h
 | **`uz801`** | YiMing UZ801 v3 dongle | MSM8916 | 512 MB | 4 GB eMMC |
 | **`uf02`** | Generic UF02 / UF2 stick | MSM8916 | 512 MB | 4 GB eMMC |
 | **`mf800b`** | Generic MF800B 4G MiFi | MSM8916 | 512 MB | 4 GB eMMC |
+| **`mifib-v12`** | Generic HM-MIFIB-V12 4G MiFi | MSM8916 | 512 MB | 4 GB eMMC |
 
 These are all the same chip family, so the firmware is nearly identical across
 them — only the board wiring (LEDs, pins) differs. A few board-specific extras
 are enabled just where they apply: the Wi-Fi/PMIC **thermal cooling maps** are
-HMUF02-V5-only, and the modem **A2 power-rail hold** is enabled on the three
-HiMI-baseband boards (HMUF02-V5, UZ801, UF02).
+HMUF02-V5-only, and the modem **A2 power-rail hold** is enabled on the four
+HiMI-baseband boards (HMUF02-V5, UZ801, UF02, and HM-MIFIB-V12).
 
 > The HMU05 target was renamed **HMUF02-V5** to match the silkscreen. Images
 > built before the rename still upgrade to the new one (the old compatible string

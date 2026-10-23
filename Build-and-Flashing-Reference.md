@@ -29,7 +29,7 @@ git status
 You can build firmware for individual boards or build all supported boards concurrently:
 
 ```bash
-# Build all boards in diffconfigs/ (hmuf02v5, ufi001b, ufi003, uz801, uf02, mf800b)
+# Build all boards in diffconfigs/ (hmuf02v5, ufi001b, ufi003, uz801, uf02, mf800b, mifib-v12)
 ./build.sh build all
 
 # Or build specific boards individually:

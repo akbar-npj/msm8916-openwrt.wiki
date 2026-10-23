@@ -172,6 +172,18 @@ commands via ModemManager.
 **What:** shows CPU frequency/performance info and lets you tune it.
 **Where:** *Status → CPU Performance*.
 
+### 📦 `luci-app-battery`
+**What:** battery status, **charge limit** and battery LEDs for the two battery
+boards (mifib-v12, mf800b) — a LuCI page with capacity/voltage/temperature/health
+and the battery session, the 85 %/80 % charge-limit monitor, the LED monitor, and
+`battery-ctl`.
+**Where:** *System → Battery*.
+
+### 📦 `luci-app-modem-watchdog`
+**What:** web UI for the **modem bearer watchdog** — monitors the data bearer and
+recovers the modem (SSR / SIM re-read / zombie nudge) when it gets stuck.
+**Where:** *Services → Modem Watchdog*.
+
 ### ⬇️ `luci-app-tailscale`
 **What:** web UI for Tailscale (a mesh VPN).
 **Why:** optional remote-access convenience.
