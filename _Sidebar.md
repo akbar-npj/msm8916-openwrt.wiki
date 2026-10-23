@@ -7,6 +7,17 @@
 - [Custom Packages](Custom-Packages)
 - [Adding a Device Board](Adding-a-Device-Board)
 - [Modem Stability](Modem-Stability)
+
+### Using the device
+
+- [Failsafe Mode](Failsafe)
+- [Recovery Partition](Recovery)
+- [Battery & Charge Limit](Battery-and-Charge-Limit)
+- [Power Button](Power-Button)
+- [HTTPS Web Admin](HTTPS)
+- [SIM Hot-Swap](SIM-Hot-Swap)
+- [Wi-Fi WPA3](Wi-Fi-WPA3)
+- [Bluetooth Pairing](Bluetooth-Pairing)
 - [FAQ & Troubleshooting](FAQ-and-Troubleshooting)
 
 ---

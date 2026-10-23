@@ -38,6 +38,8 @@ pins do what. These patches add/repair them.
 | **834** | Adds CPU↔memory bandwidth scaling, so the chip can vote for DDR bus speed per CPU operating point. |
 | **849** | Marks the HMUF02-V5 board as wanting the modem's **A2 power rail held on** (see Group B, patch 848). |
 | **851** | Extends the **A2 power rail hold** to the UF02 and UZ801 boards (same HiMI baseband line). |
+| **852** | Adds the **UFI003_MB_V02** board definition. |
+| **853** | Adds the **HM-MIFIB-V12** board definition — the battery-equipped MiFi (4.2 V cell, PM8916 charger + voltage-mode fuel gauge, battery LEDs, thermal mitigation, and the A2 power rail hold). |
 
 ---
 
@@ -105,6 +107,12 @@ modem is sensitive to the power rails.
 | **845** | Teaches `cpufreq-nvmem` about MSM8916's fused speed bins. |
 | **846** | Attaches the CPUs to the CPR power domain so the rail is actually managed. |
 | **847** | Adds **Wi-Fi + PMIC thermal throttling** for the HMUF02-V5 (mirrors Android's `thermal-engine` "wlan" action). |
+| **854** | Makes the voltage-mode fuel gauge report a usable **state of charge** (derived from voltage, preferring the captured open-circuit reading). |
+| **855** | Makes the fuel gauge report **battery temperature** from the PMIC thermistor channel. |
+| **856** | Exposes the PMIC ADC's battery-thermistor channel as a temperature, not a raw voltage. |
+| **857** | Adds a `CHARGE_ENABLED` switch to the PM8916 charger so the battery can be **held at a set level** instead of always charging. |
+| **858** | Fixes the temperature read — the old code discarded every good sample (success returns `IIO_VAL_INT` = 1, not 0). |
+| **859** | Makes the charger report an **honest charge status** (Not-charging when held at the limit, instead of "Charging" forever). |
 | **999** | Makes the temperature-sensor driver retry cleanly when it's probed too early. |
 
 > **What is CPR?** *Core Power Reduction* — a block that lets the chip run at a
