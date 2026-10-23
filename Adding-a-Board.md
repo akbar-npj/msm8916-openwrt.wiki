@@ -6,7 +6,7 @@ the firmware builds and runs on it — using the real **MF800B** addition as a
 worked example.
 
 > This is the plain-English companion to the technical
-> [`Docs/ADDING_A_BOARD.md`](https://github.com/akbar-npj/msm8916-openwrt/blob/main/Docs/ADDING_A_BOARD.md)
+> [`Docs/ADDING_A_DEVICE_BOARD.md`](https://github.com/akbar-npj/msm8916-openwrt/blob/main/Docs/ADDING_A_DEVICE_BOARD.md)
 > in the main repository. Start here for the "why"; go there for the exact
 > code templates.
 
