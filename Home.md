@@ -94,9 +94,10 @@ Behavior](https://github.com/akbar-npj/msm8916-openwrt/blob/main/README.md#sim-h
 
 These are all the same chip family, so the firmware is nearly identical across
 them — only the board wiring (LEDs, pins) differs. A few board-specific extras
-are enabled just where they apply: the Wi-Fi/PMIC **thermal cooling maps** are
-HMUF02-V5-only, and the modem **A2 power-rail hold** is enabled on the four
-HiMI-baseband boards (HMUF02-V5, UZ801, UF02, and HM-MIFIB-V12).
+are enabled just where they apply: the Wi-Fi/PMIC **thermal cooling maps**
+are on every board (patch 861, in the shared `msm8916-ufi.dtsi`), and the
+modem **A2 power-rail hold** is enabled on the four HiMI-baseband boards
+(HMUF02-V5, UZ801, UF02, and HM-MIFIB-V12).
 
 > The HMU05 target was renamed **HMUF02-V5** to match the silkscreen. Images
 > built before the rename still upgrade to the new one (the old compatible string

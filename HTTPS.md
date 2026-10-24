@@ -8,7 +8,7 @@ exactly as before, and `https://<device>/` works as well.
 
 ## What ships
 
-* `px5g-mbedtls` is in every `diffconfigs/<board>` — it generates the
+* `px5g-mbedtls` ships on every board via `DEFAULT_PACKAGES` — it generates the
   certificate **on the device** on first uhttpd start (unique per stick).
 * uhttpd listens on `0.0.0.0:443` and `[::]:443`, with `redirect_https 0`
   (deliberate — a redirect would break plain-HTTP scripts, the recovery image

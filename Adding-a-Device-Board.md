@@ -137,7 +137,7 @@ image + driver feed per file here.
 The easiest path is to copy an existing one and adjust it:
 
 ```sh
-cp diffconfigs/mf800b diffconfigs/<board>
+cp diffconfigs/uf02 diffconfigs/<board>
 ```
 
 The file already selects the target (`CONFIG_TARGET_msm89xx=y` and
@@ -152,7 +152,16 @@ Keep the failsafe block (`CONFIG_IMAGEOPT` / `CONFIG_PREINITOPT` /
 `CONFIG_TARGET_PREINIT_*`) so the 7-second rescue window and the
 `192.168.10.1` rescue address stay explicit. The large `=m` section is the
 **optional driver feed** — modules built and offered for install but not baked
-into the image, so users can `apk add` them on demand.
+into the image, so users can `apk add` them on demand. Copy it verbatim; those
+modules stay external on purpose.
+
+The rest of the file is deliberately small: every package shared by all boards
+(including the whole LuCI web stack) lives in **`DEFAULT_PACKAGES`** in
+[`msm89xx/Makefile`](https://github.com/akbar-npj/msm8916-openwrt/blob/main/msm89xx/Makefile),
+so a new board needs only the `=m` driver feed, the option symbols, the failsafe
+block, the device line and any board-only packages. `./build.sh guard` checks
+that the `=m` block stays identical on every board and that no diffconfig
+re-selects a default package.
 
 ### 5. (Sometimes) LED / button script tweaks
 
@@ -245,7 +254,7 @@ writing anything, so a failed flash can't brick the modem.
   (include `msm8916-ufi.dtsi`, `model` + `compatible`, ramoops, LEDs, button, charger/USB)
 - [ ] Device tree registered in `801-...-makefile.patch`
 - [ ] Build-profile block in `msm89xx/image/msm8916.mk`
-- [ ] `diffconfigs/<board>` (copied from `mf800b`, device line fixed)
+- [ ] `diffconfigs/<board>` (copied from `uf02`, device line fixed)
 - [ ] LED/button script tweaks only if hardware differs
 - [ ] `README.md` supported-devices row
 - [ ] `./build.sh build <board>` succeeds; flash + verify on hardware

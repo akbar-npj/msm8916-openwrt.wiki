@@ -184,10 +184,15 @@ and the battery session, the 85 %/80 % charge-limit monitor, the LED monitor, an
 recovers the modem (SSR / SIM re-read / zombie nudge) when it gets stuck.
 **Where:** *Services → Modem Watchdog*.
 
-### ⬇️ `luci-app-tailscale`
-**What:** web UI for Tailscale (a mesh VPN).
-**Why:** optional remote-access convenience.
-**Usage:** install it, then `apk add tailscale` if not already present.
+### 📦 `luci-app-tailscale`
+**What:** web UI for Tailscale (a mesh VPN) — preinstalled, and the
+`tailscale` daemon comes with it.
+
+### 📦 `luci-app-wifi-sta`
+**What:** web UI for **Station Mode** — the device joins an existing Wi-Fi
+network as a client *while still running its own Access Point* (concurrent
+AP+STA).
+**Where:** *Network → Station Mode*.
 
 ---
 

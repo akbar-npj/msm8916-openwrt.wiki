@@ -106,13 +106,13 @@ modem is sensitive to the power rails.
 | **844** | Documents the CPR device-tree binding. |
 | **845** | Teaches `cpufreq-nvmem` about MSM8916's fused speed bins. |
 | **846** | Attaches the CPUs to the CPR power domain so the rail is actually managed. |
-| **847** | Adds **Wi-Fi + PMIC thermal throttling** for the HMUF02-V5 (mirrors Android's `thermal-engine` "wlan" action). |
 | **854** | Makes the voltage-mode fuel gauge report a usable **state of charge** (derived from voltage, preferring the captured open-circuit reading). |
 | **855** | Makes the fuel gauge report **battery temperature** from the PMIC thermistor channel. |
 | **856** | Exposes the PMIC ADC's battery-thermistor channel as a temperature, not a raw voltage. |
 | **857** | Adds a `CHARGE_ENABLED` switch to the PM8916 charger so the battery can be **held at a set level** instead of always charging. |
 | **858** | Fixes the temperature read — the old code discarded every good sample (success returns `IIO_VAL_INT` = 1, not 0). |
 | **859** | Makes the charger report an **honest charge status** (Not-charging when held at the limit, instead of "Charging" forever). |
+| **861** | Adds **Wi-Fi + PMIC thermal throttling** on **every board** — the maps moved out of the HMUF02-V5-only 847 into the shared `msm8916-ufi.dtsi` (mirrors Android's `thermal-engine` "wlan" action). |
 | **999** | Makes the temperature-sensor driver retry cleanly when it's probed too early. |
 
 > **What is CPR?** *Core Power Reduction* — a block that lets the chip run at a
