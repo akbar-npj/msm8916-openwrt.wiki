@@ -130,7 +130,7 @@ The full, detailed reference (every feature, every command) lives in the
 | **[Build & Flashing Reference](Build-and-Flashing-Reference)** | The full technical guide: build, flash, release |
 | **[The Patches, Explained](The-Patches-Explained)** | All 43 kernel patches, in plain English |
 | **[Custom Packages](Custom-Packages)** | The bundled tools and how to use them |
-| **[Adding a Device Board](Adding-a-Device-Board)** | How to port the firmware to a new MSM8916 device |
+| **[Adding a Device Board](Adding-A-Device-Board)** | How to port the firmware to a new MSM8916 device |
 | **[Modem Stability](Modem-Stability)** | The baseband's ~15-minute problem and its fix |
 | **[FAQ & Troubleshooting](FAQ-and-Troubleshooting)** | Common questions and gotchas |
 
