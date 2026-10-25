@@ -11,8 +11,8 @@ You never apply these by hand. When the firmware is built, the build system
 applies all of them automatically, in numeric order. They live in
 [`msm89xx/patches/`](https://github.com/akbar-npj/msm8916-openwrt/tree/main/msm89xx/patches).
 
-There are **43 patches**. The numbers have gaps (some experimental patches were
-removed), so don't worry that they don't run 1…43.
+There are **53 patches**. The numbers have gaps (some experimental patches were
+removed), so don't worry that they don't run 1…53.
 
 They fall into four groups. Each line below is the *plain-English* version of
 what the patch does.
@@ -121,9 +121,37 @@ modem is sensitive to the power rails.
 
 ---
 
+## The kernel is not the only thing we change
+
+The patches above (Groups A–D) all change the **Linux kernel**. But the firmware
+also contains other big programs, and sometimes they need fixing too. Every kind
+of change has its own folder, so nothing gets lost when the tree is rebuilt:
+
+| What needs changing | Where the change lives | Plain-English example |
+| :--- | :--- | :--- |
+| The Linux kernel | `msm89xx/patches/` | the Groups A–D above |
+| The **Wi-Fi driver** (wcn36xx) — it is *not* part of the kernel build, it comes from a separate "backports" package | `openwrt-overlay/package/kernel/mac80211/patches/ath/` | 459: stop the Wi-Fi survey code from reading a radio band the chip doesn't have (this was causing reboots when switching station mode on and off) |
+| **Other built-in programs** (hostapd, wpa_supplicant, …) | `openwrt-overlay/package/<where-it-lives>/patches/` | 900: let `wpa_cli` report a wrong Wi-Fi password to our scripts, so LuCI can warn you |
+| The OpenWrt system itself (very rare) | `openwrt-patches/` | — |
+| **Brand-new programs we wrote** | `packages/<name>/` | the Wi-Fi station page in LuCI, the SMS app, the battery app … |
+| Defaults, scripts and settings baked into the image | `msm89xx/base-files/`, `msm89xx/Makefile` | which programs are installed, what runs at boot |
+
+The one rule that matters: **never edit anything inside the `openwrt/` folder** —
+that folder is rebuilt from the folders above on every build, so a change made
+there is silently thrown away.
+
+Want to add a patch or package yourself? The full how-to — including the trick
+for writing a patch that applies cleanly (write it with `git diff`, never by
+hand) and how to check the finished image before flashing — is in the
+**Patches & Packaging** guide in the `Docs/` folder of the repository
+(`Docs/PATCHES_AND_PACKAGING.md`).
+
+---
+
 ## See also
 
 * **[Modem Stability](Modem-Stability)** — the story behind Group B.
 * **[Custom Packages](Custom-Packages)** — the userspace tools that go with these.
 * The raw patches:
   <https://github.com/akbar-npj/msm8916-openwrt/tree/main/msm89xx/patches>
+* The full developer guide: `Docs/PATCHES_AND_PACKAGING.md` in the repository.
