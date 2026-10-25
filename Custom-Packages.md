@@ -198,14 +198,15 @@ AP+STA).
 
 ## Other
 
-### ⬇️ `kmod-sched-bbr` — faster TCP for mobile links
+### 📦 `kmod-sched-bbr` — faster TCP for mobile links
 **What:** Google's **BBR** congestion control. Normal TCP slows down only when
 packets are lost; on a 4G link that means it fills the carrier's buffers and your
 latency spikes (laggy video calls and SSH). BBR measures the link's real speed and
 round-trip time and paces traffic to match — lower latency at the same throughput.
-**Install:** `apk add kmod-sched-bbr`, then
+**Install:** nothing to install — the module ships in every firmware image and
+loads at boot. To use it, run
 `sysctl -w net.ipv4.tcp_congestion_control=bbr` (the kernel default stays cubic
-until you switch).
+until you switch, so nothing changes unless you ask for it).
 
 ### ⬇️ `cups` — printing server
 **What:** the Common UNIX Printing System server (`cupsd`).
