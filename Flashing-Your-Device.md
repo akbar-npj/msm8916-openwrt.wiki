@@ -124,7 +124,15 @@ Unattended equivalents:
 
 ## Upgrading later (sysupgrade)
 
-Once you're on OpenWrt, normal upgrades use **sysupgrade**:
+> **From r3 on you don't have to download anything by hand.** *System →
+> Firmware Upgrade* checks the published manifest, downloads the image for your
+> board, verifies its SHA-256 and flashes it — with a **Keep settings** box
+> (untick for `sysupgrade -n`). The same thing from the shell:
+> `firmware-upgrade check`, then `firmware-upgrade upgrade`. Devices on **r1/r2**
+> have no such client and need one manual flash to r3. Details:
+> [Releases & Hotfixes](How-Releases-and-Hotfixes-Work).
+
+The manual route still works, and it is exactly what the upgrade page runs:
 
 * **From LuCI:** *System → Backup / Flash Firmware*.
 * **From the shell:**

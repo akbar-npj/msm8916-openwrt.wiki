@@ -194,6 +194,21 @@ network as a client *while still running its own Access Point* (concurrent
 AP+STA).
 **Where:** *Network → Station Mode*.
 
+### 📦 `luci-app-firmware-upgrade`
+**What:** the **in-device firmware upgrade** page — shows the running version,
+the published version for this board, the download size and the release notes,
+then downloads, SHA-256-verifies and flashes the image. A **Keep settings**
+box is ticked by default; untick it for a clean install (`sysupgrade -n`).
+**Where:** *System → Firmware Upgrade*.
+**Note:** only exists from **r3** on — older images must be flashed to r3 by
+hand once. See [Releases & Hotfixes](How-Releases-and-Hotfixes-Work).
+
+### 📦 `msm89xx-firmware-upgrade` — the upgrade engine behind it
+**What:** the CLI the page drives. `firmware-upgrade check` prints availability
+as JSON, `download` fetches and verifies the image, `apply [--no-keep]` flashes
+it, and `upgrade` does all three. Reads `firmware.json`, the manifest the
+release pipeline publishes next to the images.
+
 ---
 
 ## Other

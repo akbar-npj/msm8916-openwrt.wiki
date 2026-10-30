@@ -90,29 +90,36 @@ make package/msm8916/cups/compile package/index V=s
 
 ## 4. Setting Up & Deploying Online Feeds (GitHub Pages)
 
+> **This is the manual equivalent of what CI does on its own.** A normal
+> release (`build-and-release.yml`) publishes the feed, the `firmware.json`
+> manifest and the GitHub release; a package hotfix (`publish-package.yml`)
+> rebuilds one package into the existing feed. Run the steps below only when
+> reproducing a release by hand. See [Releases & Hotfixes](How-Releases-and-Hotfixes-Work)
+> and the repo's [`Docs/RELEASING_FIRMWARE.md`](https://github.com/akbar-npj/msm8916-openwrt/blob/main/Docs/RELEASING_FIRMWARE.md).
+
 OpenWrt 25.x uses `apk` package manager with `packages.adb` binary index databases. We serve them publicly via GitHub Pages on the `gh-pages` branch.
 
 ### Sync Packages to GitHub Pages Working Tree
 ```bash
 # Prepare a temporary workspace for gh-pages
 rm -rf /tmp/gh-pages-site/releases
-mkdir -p /tmp/gh-pages-site/releases/25.12.5/targets/msm89xx/msm8916 /tmp/gh-pages-site/releases/25.12.5/packages
+mkdir -p /tmp/gh-pages-site/releases/25.12.6/targets/msm89xx/msm8916 /tmp/gh-pages-site/releases/25.12.6/packages
 
 # Copy target kmod packages and generic packages
-cp -a openwrt/bin/targets/msm89xx/msm8916/packages /tmp/gh-pages-site/releases/25.12.5/targets/msm89xx/msm8916/
-cp -a openwrt/bin/packages/aarch64_generic /tmp/gh-pages-site/releases/25.12.5/packages/
+cp -a openwrt/bin/targets/msm89xx/msm8916/packages /tmp/gh-pages-site/releases/25.12.6/targets/msm89xx/msm8916/
+cp -a openwrt/bin/packages/aarch64_generic /tmp/gh-pages-site/releases/25.12.6/packages/
 
 # Commit and push to gh-pages branch
 cd /tmp/gh-pages-site
 git add -A
-git commit -m "feat(repo): update 25.12.5 package repositories and kmod packages"
+git commit -m "feat(repo): update 25.12.6 package repositories and kmod packages"
 git push origin gh-pages
 ```
 
 The online repository becomes instantly available at:
-- `https://akbar-npj.github.io/msm8916-openwrt/releases/25.12.5/targets/msm89xx/msm8916/packages/packages.adb`
-- `https://akbar-npj.github.io/msm8916-openwrt/releases/25.12.5/packages/aarch64_generic/base/packages.adb`
-- `https://akbar-npj.github.io/msm8916-openwrt/releases/25.12.5/packages/aarch64_generic/packages/packages.adb`
+- `https://akbar-npj.github.io/msm8916-openwrt/releases/25.12.6/targets/msm89xx/msm8916/packages/packages.adb`
+- `https://akbar-npj.github.io/msm8916-openwrt/releases/25.12.6/packages/aarch64_generic/base/packages.adb`
+- `https://akbar-npj.github.io/msm8916-openwrt/releases/25.12.6/packages/aarch64_generic/packages/packages.adb`
 
 ---
 
@@ -123,19 +130,19 @@ The online repository becomes instantly available at:
 cd openwrt/bin/targets/msm89xx/msm8916
 
 # Package offline kmods bundle
-tar -czvf kmods-msm8916-25.12.5.tar.gz packages/
+tar -czvf kmods-msm8916-25.12.6.tar.gz packages/
 
 # Calculate SHA256 checksums
 sha256sum msm8916-openwrt-msm89xx-msm8916-generic-hmuf02v5-* \
           msm8916-openwrt-msm89xx-msm8916-generic-ufi001b-* \
           msm8916-openwrt-msm89xx-msm8916-yiming-uz801v3-* \
           msm8916-openwrt-msm89xx-msm8916-generic-uf02-* \
-          kmods-msm8916-25.12.5.tar.gz > sha256sums
+          kmods-msm8916-25.12.6.tar.gz > sha256sums
 ```
 
 ### Upload All Assets to GitHub Release using `gh` CLI
 ```bash
-gh release upload -R akbar-npj/msm8916-openwrt v25.12.5-r1 \
+gh release upload -R akbar-npj/msm8916-openwrt v25.12.6-r1 \
   msm8916-openwrt-msm89xx-msm8916-generic-hmuf02v5-squashfs-boot.img \
   msm8916-openwrt-msm89xx-msm8916-generic-hmuf02v5-squashfs-system.img \
   msm8916-openwrt-msm89xx-msm8916-generic-hmuf02v5-squashfs-sysupgrade.bin \
@@ -154,7 +161,7 @@ gh release upload -R akbar-npj/msm8916-openwrt v25.12.5-r1 \
   msm8916-openwrt-msm89xx-msm8916-generic-uf02-firmware.zip \
   msm8916-openwrt-msm89xx-msm8916-*-squashfs-gpt_both0.bin \
   msm8916-openwrt-msm89xx-msm8916-*-flash.sh \
-  kmods-msm8916-25.12.5.tar.gz \
+  kmods-msm8916-25.12.6.tar.gz \
   sha256sums \
   --clobber
 ```
@@ -368,9 +375,9 @@ Once the device boots up at `192.168.8.1`:
 ### 2. Verify Repository Configuration on Device
 Repository configuration is automatically set in `/etc/apk/repositories.d/customfeeds.list`:
 ```
-https://akbar-npj.github.io/msm8916-openwrt/releases/25.12.5/targets/msm89xx/msm8916/packages/packages.adb
-https://akbar-npj.github.io/msm8916-openwrt/releases/25.12.5/packages/aarch64_generic/base/packages.adb
-https://akbar-npj.github.io/msm8916-openwrt/releases/25.12.5/packages/aarch64_generic/packages/packages.adb
+https://akbar-npj.github.io/msm8916-openwrt/releases/25.12.6/targets/msm89xx/msm8916/packages/packages.adb
+https://akbar-npj.github.io/msm8916-openwrt/releases/25.12.6/packages/aarch64_generic/base/packages.adb
+https://akbar-npj.github.io/msm8916-openwrt/releases/25.12.6/packages/aarch64_generic/packages/packages.adb
 ```
 
 ### 3. Update Package Index & Install Drivers / CUPS

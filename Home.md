@@ -21,7 +21,7 @@ Inside one of these sticks is a tiny computer:
 | **Radio** | a Qualcomm **WCNSS** chip providing **Wi-Fi + Bluetooth** |
 | **Port** | one **USB** connector — for power, networking *and* a serial console |
 
-This project provides a complete **OpenWrt 25.12.5** firmware for these devices:
+This project provides a complete **OpenWrt 25.12.6** firmware for these devices:
 a **Linux 6.12** kernel, a web admin panel (**LuCI**), 4G data, Wi-Fi (including
 **WPA3**), Bluetooth, and a set of stability fixes for the Qualcomm baseband.
 
@@ -53,6 +53,10 @@ a **Linux 6.12** kernel, a web admin panel (**LuCI**), 4G data, Wi-Fi (including
 * **🚑 Recovery** — reboot straight into **EDL** or **Fastboot** from software, or (on `hmuf02v5` / `mf800b` / `mifib-v12`) into a dedicated **recovery partition** via the reset button, `reboot recovery`, or after three failed boots.
 * **🔋 Battery & charge limit** — the MF800B and HM-MIFIB-V12 carry a Li-ion cell; charging is capped at **85 %** (resume 80 %) to spare it, with a LuCI battery page.
 * **📦 Signed package feed** — install extra drivers/apps with `apk`.
+* **⬆️ In-device firmware upgrade** — from **r3** on, the device checks for new
+  releases by itself: *System → Firmware Upgrade* in LuCI (or `firmware-upgrade`
+  on the console) downloads, verifies and flashes them, keeping your settings.
+  See [Releases & Hotfixes](How-Releases-and-Hotfixes-Work).
 
 ---
 
@@ -129,6 +133,7 @@ The full, detailed reference (every feature, every command) lives in the
 | **[Flashing Your Device](Flashing-Your-Device)** | How to safely flash, migrate and recover |
 | **[Build & Flashing Reference](Build-and-Flashing-Reference)** | The full technical guide: build, flash, release |
 | **[The Patches, Explained](The-Patches-Explained)** | All 43 kernel patches, in plain English |
+| **[Releases & Hotfixes](How-Releases-and-Hotfixes-Work)** | How r3 → r4 happens, and how a single package is pushed without a reflash |
 | **[Custom Packages](Custom-Packages)** | The bundled tools and how to use them |
 | **[Adding a Device Board](Adding-A-Device-Board)** | How to port the firmware to a new MSM8916 device |
 | **[Modem Stability](Modem-Stability)** | The baseband's ~15-minute problem and its fix |

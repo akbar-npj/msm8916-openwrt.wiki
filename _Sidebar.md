@@ -3,6 +3,7 @@
 - [Home](Home)
 - [Flashing Your Device](Flashing-Your-Device)
 - [Build & Flashing Reference](Build-and-Flashing-Reference)
+- [Releases & Hotfixes](How-Releases-and-Hotfixes-Work)
 - [The Patches, Explained](The-Patches-Explained)
 - [Custom Packages](Custom-Packages)
 - [Adding a Device Board](Adding-A-Device-Board)
