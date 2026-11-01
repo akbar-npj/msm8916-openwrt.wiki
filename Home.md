@@ -95,13 +95,15 @@ Behavior](https://github.com/akbar-npj/msm8916-openwrt/blob/main/README.md#sim-h
 | **`uf02`** | Generic UF02 / UF2 stick | MSM8916 | 512 MB | 4 GB eMMC |
 | **`mf800b`** | Generic MF800B 4G MiFi | MSM8916 | 512 MB | 4 GB eMMC |
 | **`mifib-v12`** | Generic HM-MIFIB-V12 4G MiFi | MSM8916 | 512 MB | 4 GB eMMC |
+| **`uf896`** | UF896 v1.1 4G router *(new in r4 — not yet validated by us)* | MSM8916 | 512 MB | 4 GB eMMC |
 
 These are all the same chip family, so the firmware is nearly identical across
 them — only the board wiring (LEDs, pins) differs. A few board-specific extras
 are enabled just where they apply: the Wi-Fi/PMIC **thermal cooling maps**
 are on every board (patch 861, in the shared `msm8916-ufi.dtsi`), and the
 modem **A2 power-rail hold** is enabled on the four HiMI-baseband boards
-(HMUF02-V5, UZ801, UF02, and HM-MIFIB-V12).
+(HMUF02-V5, UZ801, UF02, and HM-MIFIB-V12). The UF896 does **not** need it —
+field testing showed it does not hit the quiesce problem the hold exists for.
 
 > The HMU05 target was renamed **HMUF02-V5** to match the silkscreen. Images
 > built before the rename still upgrade to the new one (the old compatible string

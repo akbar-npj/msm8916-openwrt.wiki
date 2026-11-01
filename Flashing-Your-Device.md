@@ -27,7 +27,7 @@ stock layout contains precious per-device data:
 * `sec` — security data
 
 Overwrite the partition table carelessly and that data is gone forever. The
-**two-in-one flash script** (below) backs all of it up first and restores it
+**all-in-one flash script** (below) backs all of it up first and restores it
 afterwards.
 
 ---
@@ -58,7 +58,7 @@ lsusb | grep 05c6:9008
 
 ## Step 1 — Get the flash script
 
-The build produces a **two-in-one flash script** next to the firmware image:
+The build produces an **all-in-one flash script** next to the firmware image:
 
 ```
 openwrt/bin/targets/msm89xx/msm8916/msm8916-openwrt-msm89xx-msm8916-<board>-flash.sh
@@ -80,9 +80,29 @@ The script shows a menu:
      (DESTRUCTIVE: repartitions the eMMC, flashes the bootloader, wipes Android)
   2) Update an existing OpenWrt install
      (flashes boot + rootfs only; partition table left untouched)
+  3) Repartition an existing OpenWrt install
+     (rewrites the GPT, adds misc + recovery, wipes the overlay; boot + rootfs are kept)
+  4) Back up the whole device (EDL dump - do this FIRST; named after the device)
 
-Choice [1/2]:
+Choice [1/2/3/4]:
 ```
+
+### Before anything — back up the whole device (option 4)
+
+Option **`4`** copies the **entire device** to your computer and writes nothing
+to it. Pick one of two styles:
+
+* **full raw image** — `edl rf` → `./<device>-dump.bin`
+  (restore later with `edl wf <device>-dump.bin`)
+* **partition-wise** — `edl rl` → `./<device>-dump/<part>.bin`
+  (restore one partition with `edl w <part> <device>-dump/<part>.bin`)
+
+The dump is **named after the device**: the script asks for a name (or takes
+`--device-name`), so a backup from one dongle is never confused with another's.
+Copy it somewhere safe — it lives on the device you are about to flash.
+
+If you skip it, the script warns before any destructive step and asks you to
+confirm first.
 
 ### Scenario 1 — First time (migrating from stock Android)
 

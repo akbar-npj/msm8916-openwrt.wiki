@@ -125,6 +125,12 @@ The online repository becomes instantly available at:
 
 ## 5. Packaging & Publishing GitHub Releases
 
+> **CI owns this step.** Pushing a `v*` tag — or dispatching the
+> `build-and-release.yml` workflow — builds every board plus the kmods and
+> publishes the release automatically (see `Docs/RELEASING_FIRMWARE.md` in the
+> repo). The manual commands below are kept for reference and recovery only;
+> substitute the current version everywhere.
+
 ### Create Offline Kmod Bundle & Calculate Checksums
 ```bash
 cd openwrt/bin/targets/msm89xx/msm8916
@@ -174,7 +180,30 @@ gh release upload -R akbar-npj/msm8916-openwrt v25.12.6-r1 \
 
 ## 6. Flashing Firmware to Device
 
-The generated `msm8916-openwrt-msm89xx-msm8916-<board>-flash.sh` offers an interactive menu with three choices — **Migrate** (stock Android → OpenWrt, Scenario A), **Update** (existing OpenWrt → OpenWrt, Scenario B) and **Repartition** (add the recovery partition to an existing install, Scenario C). Run `./msm8916-openwrt-msm89xx-msm8916-<board>-flash.sh --help` for the non-interactive flags (`--mode migrate|update|repartition`).
+The generated `msm8916-openwrt-msm89xx-msm8916-<board>-flash.sh` offers an interactive menu with four choices — **Backup** (full-device EDL dump, do this first), **Migrate** (stock Android → OpenWrt, Scenario A), **Update** (existing OpenWrt → OpenWrt, Scenario B) and **Repartition** (add the recovery partition to an existing install, Scenario C). Run `./msm8916-openwrt-msm89xx-msm8916-<board>-flash.sh --help` for the non-interactive flags (`--mode backup|migrate|update|repartition`).
+
+### Scenario 0: Back up the whole device first (recommended)
+
+`./...flash.sh --mode backup` (menu `4`) reads the **entire device** over EDL and
+writes nothing:
+
+| Method | `edl` command | Output | Restore later with |
+| :--- | :--- | :--- | :--- |
+| Full raw image | `edl rf` | `./<device>-dump.bin` (whole flash, can be several GB) | `edl wf <device>-dump.bin` |
+| Partition-wise | `edl rl` | `./<device>-dump/<part>.bin` per partition | `edl w <part> <device>-dump/<part>.bin` (one) or `edl wl <device>-dump` (all) |
+
+Dumps are **named after the device** so a backup from one unit is never mistaken
+for another's: the name comes from `--device-name <name>`, a previously saved
+`.flash-device-name`, or a prompt at backup time. Before **migrate**, **update**
+or **repartition** the script looks for a dump **for this device** and, unless
+`--yes` is passed, refuses to continue without one.
+
+Force the method non-interactively with `--dump-mode full` or
+`--dump-mode partitions`; override the partition-wise directory with
+`--dump-dir <path>`.
+
+> Copy the dump somewhere safe (PC / USB stick). It lives on the very device you
+> are about to flash.
 
 ### Scenario A: Migrating from Stock Android to OpenWrt (Mandatory First-Time Flash Script)
 
@@ -225,10 +254,10 @@ same directory and run the script from there.
    # Make script executable
    chmod +x msm8916-openwrt-msm89xx-msm8916-<board>-flash.sh
 
-   # Run the flasher (two-in-one: migrate or update)
+   # Run the flasher (migrate | update | repartition | backup)
    ./msm8916-openwrt-msm89xx-msm8916-<board>-flash.sh
    ```
-   *(Replace `<board>` with your target device board name: `generic-hmuf02v5`, `generic-ufi001b`, `generic-ufi003-mb-v02`, `yiming-uz801v3`, `generic-uf02`, or `generic-mf800b`)*
+   *(Replace `<board>` with your target device board name: `generic-hmuf02v5`, `generic-ufi001b`, `generic-ufi003-mb-v02`, `yiming-uz801v3`, `generic-uf02`, `generic-mf800b`, `generic-mifib-v12`, or `generic-uf896`)*
 
    The script shows an interactive menu. For a first-time migration choose **`1` (Migrate from stock Android to OpenWrt)**:
    ```
@@ -242,8 +271,9 @@ same directory and run the script from there.
      3) Repartition an existing OpenWrt install
         (rewrites the GPT, adds misc + recovery, wipes the overlay;
          boot + rootfs are kept)
+     4) Back up the whole device (EDL dump - do this FIRST; named after the device)
 
-   Choice [1/2/3]:
+   Choice [1/2/3/4]:
    ```
    *(For unattended use, `--mode migrate --yes` selects the same path.)*
 
@@ -257,7 +287,7 @@ same directory and run the script from there.
 If your device is **already running OpenWrt**, the OpenWrt GPT layout and bootloader/firmware partitions are already configured. You can use direct EDL flashing or standard Sysupgrade:
 
 #### Option 1: Fast Direct Flash via Qualcomm EDL (9008)
-When the device is already partitioned for OpenWrt, the **same two-in-one `*-flash.sh`** handles the update: it flashes only `boot` + `rootfs` and leaves the partition table, bootloader and radio/calibration partitions untouched.
+When the device is already partitioned for OpenWrt, the **same all-in-one `*-flash.sh`** handles the update: it flashes only `boot` + `rootfs` and leaves the partition table, bootloader and radio/calibration partitions untouched.
 
 1. Put the device into EDL mode:
    - Run `reboot-edl` from SSH terminal on the device, **OR**

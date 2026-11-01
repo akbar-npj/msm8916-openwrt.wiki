@@ -143,7 +143,7 @@ watchdog will eventually SSR and re-initialise UIM.
 
 **Q: Can I flash boot/rootfs partitions by hand?**
 **No** — not on a device that still has stock Android. You'll destroy the
-partition table and your IMEI/calibration. Use the two-in-one flash script. See
+partition table and your IMEI/calibration. Use the all-in-one flash script. See
 [Flashing Your Device](Flashing-Your-Device).
 
 **Q: The device won't boot.**

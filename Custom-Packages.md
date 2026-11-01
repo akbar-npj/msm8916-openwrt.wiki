@@ -213,6 +213,28 @@ release pipeline publishes next to the images.
 
 ## Other
 
+### 🧱 `kmod-nft-queue` + `kmod-ipt-nfqueue` — NFQUEUE (zapret / zapret-manager / steer)
+
+**What:** the kernel side of **NFQUEUE** — handing packets to a userspace program
+for inspection or rewriting. Traffic-shaping and DPI-bypass tools need it: they
+copy each packet out, decide what to do with it, and put it back.
+**Why:** `zapret`, `zapret-manager` and `steer` do not work without it — the
+firewall rule loads, but packets are never delivered to the userspace helper.
+**Install:** both backends are published in the kmod feed (not pre-installed):
+
+```bash
+apk update
+apk add kmod-nft-queue kmod-ipt-nfqueue
+```
+
+`kmod-nft-queue` is the **nftables** backend (`queue` statement),
+`kmod-ipt-nfqueue` the legacy **iptables** one (`-j NFQUEUE`). Install the one
+your tool uses — installing both is harmless.
+
+> These are kernel modules, so they must match the running kernel. If you are on
+> an older release, flash the current **full image** first — a bare `apk upgrade`
+> will not match the kernel ABI.
+
 ### 📦 `kmod-sched-bbr` — faster TCP for mobile links
 **What:** Google's **BBR** congestion control. Normal TCP slows down only when
 packets are lost; on a 4G link that means it fills the carrier's buffers and your
@@ -237,9 +259,9 @@ install extras:
 
 ```bash
 cat << 'EOF' > /etc/apk/repositories.d/customfeeds.list
-https://akbar-npj.github.io/msm8916-openwrt/releases/25.12.5/targets/msm89xx/msm8916/packages/packages.adb
-https://akbar-npj.github.io/msm8916-openwrt/releases/25.12.5/packages/aarch64_generic/base/packages.adb
-https://akbar-npj.github.io/msm8916-openwrt/releases/25.12.5/packages/aarch64_generic/packages/packages.adb
+https://akbar-npj.github.io/msm8916-openwrt/releases/25.12.6/targets/msm89xx/msm8916/packages/packages.adb
+https://akbar-npj.github.io/msm8916-openwrt/releases/25.12.6/packages/aarch64_generic/base/packages.adb
+https://akbar-npj.github.io/msm8916-openwrt/releases/25.12.6/packages/aarch64_generic/packages/packages.adb
 EOF
 apk update
 apk add kmod-usb-net-rtl8152     # example: USB Ethernet driver
