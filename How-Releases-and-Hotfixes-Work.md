@@ -49,7 +49,7 @@ The file **`version`** in the repo is the single source of truth. CI, the firmwa
 
 The release job takes about **1.5 hours** and:
 
-1. builds all **seven boards** from the same tree,
+1. builds all **eight boards** from the same tree,
 2. bundles the kernel modules (`kmods-*.tar.gz`),
 3. writes **`firmware.json`** — a manifest listing, per board, the version, download URL, SHA-256 and minimum version,
 4. publishes the package feed under `releases/25.12.6/` on the `gh-pages` branch,
