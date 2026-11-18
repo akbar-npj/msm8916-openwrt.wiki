@@ -29,6 +29,27 @@ If ModemManager isn't on the bus, restart it:
 The `modem-bearer-watchdog` normally handles this automatically (see
 [Modem Stability](Modem-Stability)).
 
+**Q: Wi-Fi clients get an IPv6 address but IPv6 doesn't work, and Android says "connected, no internet".**
+The LAN advertises an IPv6 prefix, but on many carriers the network only routes
+the modem's own `/128` — so the address clients configure leads nowhere. Clients
+prefer IPv6 and stall before falling back to IPv4.
+
+Stop advertising it on the LAN:
+
+```bash
+uci set dhcp.lan.ra='disabled'
+uci set dhcp.lan.dhcpv6='disabled'
+uci set dhcp.lan.ndp='disabled'
+uci commit dhcp
+/etc/init.d/odhcpd restart
+```
+
+Clients go back to IPv4 only and reconnect normally. The router keeps its own
+IPv6. This is a known limitation, not a bug in your unit — see
+[`Docs/IPV6_ON_LAN.md`](https://github.com/akbar-npj/msm8916-openwrt/blob/main/Docs/IPV6_ON_LAN.md)
+for why, and for how to turn it back on if your carrier does hand out a usable
+prefix.
+
 **Q: I can't reach `192.168.8.1`.**
 Your host may have picked a different USB interface. Check `ip addr` on the host
 for an address like `192.168.8.x`, or use the USB serial console instead.
