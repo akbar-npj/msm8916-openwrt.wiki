@@ -72,6 +72,32 @@ keep working alongside.
 **Q: How many SSIDs can I run?**
 Two AP interfaces on the one 2.4 GHz radio (e.g. main + guest).
 
+**Q: Throughput collapses, or ping jumps into the hundreds of milliseconds, on a strong signal. How do I see what the radio is doing?**
+Two knobs, both runtime-only and both back to normal after a reboot:
+
+```sh
+# every TX completion, the 100 ms ack timeout and every spurious-completion warning
+echo 1 > /sys/module/wcn36xx/parameters/debug_mask
+logread -f | grep wcn36xx
+
+# override the rate-adaptation start rate (default -1 = leave the firmware table alone)
+echo 0 > /sys/module/wcn36xx/parameters/ra_start_rate
+wifi down; wifi up      # only a restart re-reads it — `wifi reload` does not
+```
+
+`debug_mask` is a bitmask; `1` is the transmit path, and it is chatty — put it
+back to `0` when you are done. The driver also logs the chip it found and the
+config table it used at every radio start:
+
+```
+wcn36xx: rf_id 0x3620, generic cfg table (45 entries), ra_start_rate -1
+```
+
+If the radio is degraded but the link is up, an **active** scan
+(`iw dev <iface> scan`) resets the state on this chip; a passive one
+(`scan passive`) does not. Treat it as a workaround rather than a cure — it
+drops the link for a few seconds and it comes back on its own.
+
 ---
 
 ## Bluetooth
