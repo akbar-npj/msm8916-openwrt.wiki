@@ -96,7 +96,23 @@ wcn36xx: rf_id 0x3620, generic cfg table (45 entries), ra_start_rate -1
 If the radio is degraded but the link is up, an **active** scan
 (`iw dev <iface> scan`) resets the state on this chip; a passive one
 (`scan passive`) does not. Treat it as a workaround rather than a cure — it
-drops the link for a few seconds and it comes back on its own.
+drops the link for a few seconds and it comes back on its own. It does not
+reproduce on every unit or in every radio environment, so do not be surprised
+if it changes nothing for you.
+
+There is a third knob, for diagnosis only:
+
+```sh
+# re-send the rate-adaptation config to the firmware (no argument = table value 133)
+echo > /sys/kernel/debug/ieee80211/phy0/wcn36xx/recal
+```
+
+It asks the firmware to re-apply `ENABLE_DYNAMIC_RA_START_RATE` without a scan.
+Measured on a mifib-v12, the firmware accepts every request and the link does
+not change — so it is **not** a substitute for the active scan above. It is
+there so that anyone hitting a degraded link can test whether a config refresh
+helps on their own chip and report back, and so nobody repeats the experiment.
+The driver logs `recal poke, RA start rate N, update_cfg R` for each write.
 
 ---
 
