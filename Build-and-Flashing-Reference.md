@@ -166,15 +166,18 @@ gh release upload -R akbar-npj/msm8916-openwrt v25.12.6-r1 \
   msm8916-openwrt-msm89xx-msm8916-generic-uf02-squashfs-sysupgrade.bin \
   msm8916-openwrt-msm89xx-msm8916-generic-uf02-firmware.zip \
   msm8916-openwrt-msm89xx-msm8916-*-squashfs-gpt_both0.bin \
+  msm8916-openwrt-msm89xx-msm8916-*-squashfs-gpt-7405568.bin \
   msm8916-openwrt-msm89xx-msm8916-*-flash.sh \
   kmods-msm8916-25.12.6.tar.gz \
   sha256sums \
   --clobber
 ```
 
-> **Every release MUST include `*-squashfs-gpt_both0.bin` and `*-flash.sh` for each board.**
-> They are the two artifacts required to flash a device **from stock Android** (Scenario A).
-> Without them the release is unusable for first-time migration.
+> **Every release MUST include `*-squashfs-gpt_both0.bin`, `*-squashfs-gpt-7405568.bin` and `*-flash.sh` for each board.**
+> The first two are the partition table and its fallback, and together with the flasher they are the
+> artifacts required to flash a device **from stock Android** (Scenario A).
+> Without them the release is unusable for first-time migration, and a unit with the smaller
+> eMMC is refused instead of flashed.
 
 ---
 
@@ -215,16 +218,17 @@ To migrate from stock Android to OpenWrt safely, **you MUST use the automated fl
 
 - `msm8916-openwrt-msm89xx-msm8916-<board>-flash.sh` — the flasher (mandatory)
 - `msm8916-openwrt-msm89xx-msm8916-<board>-squashfs-gpt_both0.bin` — the OpenWrt GPT partition table
+- `msm8916-openwrt-msm89xx-msm8916-<board>-squashfs-gpt-7405568.bin` — the same table for units with the smaller 7,405,568-sector eMMC
 - `msm8916-openwrt-msm89xx-msm8916-<board>-squashfs-boot.img` — the kernel/boot image
 - `msm8916-openwrt-msm89xx-msm8916-<board>-squashfs-system.img` — the rootfs image
 - `msm8916-openwrt-msm89xx-msm8916-<board>-firmware.zip` — `aboot/hyp/rpm/sbl1/tz` blobs flashed by the script
 
-All five are published as GitHub Release assets for every board (see §5). Put them in the
+All six are published as GitHub Release assets for every board (see §5). Put them in the
 same directory and run the script from there.
 
 #### What the Script Automatically Handles:
 1. **Safety Backup**: Backs up all critical device-unique radio/calibration partitions (`fsc`, `fsg`, `modemst1`, `modemst2`, `modem`, `persist`, `sec`) into a local `saved/` directory. Every read is validated; if any backup fails (error, or an empty/short file) the script **aborts before writing anything**, leaving the device untouched.
-2. **GPT Repartitioning**: Flashes the OpenWrt partition table (`*-squashfs-gpt_both0.bin`) via raw sector writes (`primary.bin`, `backup_entries.bin`, `backup_header.bin`) to repartition the eMMC safely.
+2. **GPT Repartitioning**: Reads the medium's real sector count first, then flashes the OpenWrt partition table (`*-squashfs-gpt_both0.bin`, or `*-squashfs-gpt-7405568.bin` when the unit has the smaller eMMC) via raw sector writes (`primary.bin`, `backup_entries.bin`, `backup_header.bin`) to repartition the eMMC safely. A table that would end past the last sector is refused before anything is written.
 3. **Firmware Extraction & Flashing**: Extracts `aboot.mbn`, `hyp.mbn`, `rpm.mbn`, `sbl1.mbn`, and `tz.mbn` from the board's `*-firmware.zip` and flashes them to the newly repartitioned layout.
 4. **OpenWrt Installation**: Flashes the OpenWrt kernel/boot image (`*-squashfs-boot.img`), the rootfs system image (`*-squashfs-system.img`), and wipes `rootfs_data` (fast 2 MiB superblock wipe, reformatted on next boot).
 5. **Partition Restoration**: Restores all previously backed-up calibration and radio partitions back to the device.
