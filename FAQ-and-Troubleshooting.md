@@ -126,11 +126,22 @@ dmesg | grep "wcn36xx stats"
 ```
 
 The masks are `0x1` summary, `0x2` class A, `0x4` class B, `0x8` class C,
-`0x10` class D and `0x20` per-station. All of them return data. On an idle link
-class B and class D do not change at all over 10 s, and the fields that do move
-in summary and class C follow traffic rather than the beacon interval — so
-there is no beacon or DTIM counter to poll. The node is for inspection, not for
-hang detection.
+`0x10` class D and `0x20` per-station. All of them return data. Class B and
+class D never change, in any condition, so they carry no counters at all.
+
+Two fields in the summary block are worth knowing about:
+
+- **offset 72** counts beacons **received** from the serving access point, at
+  its beacon interval. It stops advancing if the station is not associated, so
+  on a unit running only as an access point it tells you nothing.
+- **offset 108** follows the unit's own transmissions: it advances on an idle
+  access point with no clients, drops about 20x when the access point stops
+  beaconing, and rises with traffic. That makes it the one usable liveness
+  number, though it has not been checked against a real firmware hang.
+
+Note that taking a single access-point interface down and up
+(`ip link set <iface> down/up`) collapses the whole radio on this driver. Use
+`wifi down; wifi up` instead.
 
 ---
 
