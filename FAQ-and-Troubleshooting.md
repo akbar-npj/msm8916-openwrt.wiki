@@ -114,6 +114,24 @@ there so that anyone hitting a degraded link can test whether a config refresh
 helps on their own chip and report back, and so nobody repeats the experiment.
 The driver logs `recal poke, RA start rate N, update_cfg R` for each write.
 
+A second diagnostic node dumps the firmware's statistics blocks. The driver
+only ever asks for class A (the transmit rate), so this is the only way to see
+what the other blocks contain:
+
+```sh
+# mask, or mask,station-index — hex, the offset shown is from the start of the
+# response including the 16-byte header
+echo 0x4 > /sys/kernel/debug/ieee80211/phy0/wcn36xx/stats
+dmesg | grep "wcn36xx stats"
+```
+
+The masks are `0x1` summary, `0x2` class A, `0x4` class B, `0x8` class C,
+`0x10` class D and `0x20` per-station. All of them return data. On an idle link
+class B and class D do not change at all over 10 s, and the fields that do move
+in summary and class C follow traffic rather than the beacon interval — so
+there is no beacon or DTIM counter to poll. The node is for inspection, not for
+hang detection.
+
 ---
 
 ## Bluetooth
